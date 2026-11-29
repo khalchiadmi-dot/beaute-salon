@@ -1,0 +1,38 @@
+.notfound-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 2rem;
+  background: var(--bg-cream);
+}
+.notfound-logo {
+  height: 70px;
+  margin-bottom: 1.5rem;
+}
+.notfound-page h1 {
+  font-size: 5rem;
+  color: var(--accent-gold);
+  line-height: 1;
+}
+.notfound-page h2 {
+  font-size: 1.6rem;
+  margin: 0.8rem 0;
+}
+.notfound-page p {
+  color: var(--text-muted);
+  margin-bottom: 2rem;
+}
+.notfound-actions {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.btn-secondary {
+  border: 1px solid var(--text-dark);
+  padding: 0.8rem 1.6rem;
+  border-radius: 4px;
+}

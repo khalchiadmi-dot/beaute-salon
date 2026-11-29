@@ -1,0 +1,250 @@
+.home-page section {
+  padding: 4.5rem 8%;
+  text-align: center;
+}
+
+/* Barre du haut avec tous les liens en style bouton dégradé bordeaux */
+.home-nav {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.4rem 3%;
+  gap: 1rem;
+  background: var(--bg-white);
+  border-bottom: 1px solid var(--border-light);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+.nav-logo {
+  height: 100px;
+  width: auto;
+  display: block;
+  flex-shrink: 0;
+  object-fit: contain;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+.nav-logo:hover {
+  animation: logoBounce 0.75s ease;
+}
+
+@keyframes logoBounce {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+  25% {
+    transform: translateY(-16px) scale(1.08);
+  }
+  45% {
+    transform: translateY(0) scale(0.96);
+  }
+  65% {
+    transform: translateY(-9px) scale(1.04);
+  }
+  82% {
+    transform: translateY(0) scale(0.99);
+  }
+}
+
+.home-nav nav {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+}
+
+/* Même style bouton dégradé bordeaux pour Accueil, À propos, Services, Contact et Prendre RDV */
+.home-nav nav a,
+.home-nav .btn-primary {
+  background: var(--bordeaux-gradient);
+  color: #ffffff;
+  padding: 0.65rem 1.2rem;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  white-space: nowrap;
+  flex-shrink: 0;
+  box-shadow: 0 3px 10px rgba(109, 16, 38, 0.2);
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s;
+}
+
+.home-nav nav a:hover,
+.home-nav .btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 14px rgba(109, 16, 38, 0.35);
+  color: #ffffff;
+}
+
+/* Bannière Hero en dégradé linéaire bordeaux */
+.home-hero {
+  background: var(--bordeaux-gradient);
+  color: #ffffff;
+  padding: 6.5rem 8% !important;
+}
+.home-hero h1 {
+  font-size: 2.7rem;
+  margin-bottom: 1rem;
+  letter-spacing: 0.5px;
+}
+.home-hero p {
+  color: #f5d6dc;
+  margin-bottom: 2.2rem;
+  font-size: 1.1rem;
+}
+.home-hero .btn-primary {
+  background: #ffffff;
+  color: #6d1026;
+}
+.home-hero .btn-primary:hover {
+  background: #fdf0f3;
+}
+
+/* Bandeau chiffres clés */
+.home-stats {
+  display: flex;
+  justify-content: space-around;
+  background: linear-gradient(90deg, #2a050d, #520b1c);
+  color: #fff;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+}
+.home-stats strong {
+  display: block;
+  font-size: 1.9rem;
+  color: var(--accent-gold);
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+.grid-4 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1rem;
+  margin-top: 2rem;
+}
+.card {
+  background: var(--bg-white);
+  padding: 2rem;
+  border: 1px solid var(--border-light);
+  border-radius: 8px;
+  transition: border-color 0.2s;
+}
+.card:hover {
+  border-color: var(--accent-bordeaux);
+}
+.card a {
+  color: var(--accent-bordeaux);
+  font-weight: 600;
+  display: inline-block;
+  margin-top: 0.8rem;
+}
+
+.photo-box {
+  background: linear-gradient(145deg, #f3e1e5, #e4c4cc);
+  color: #6d1026;
+  font-weight: 600;
+  height: 220px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+}
+.home-diagnostic {
+  background: var(--bg-white);
+}
+
+.home-reviews blockquote {
+  background: var(--bg-white);
+  padding: 1.5rem;
+  border-left: 4px solid var(--accent-bordeaux);
+  font-style: italic;
+  border-radius: 4px;
+}
+.home-brands {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  font-weight: 600;
+  color: var(--accent-bordeaux);
+  flex-wrap: wrap;
+}
+
+/* Appel à l'action final en dégradé bordeaux */
+.home-cta {
+  background: var(--bordeaux-gradient);
+  color: #ffffff;
+}
+.home-cta .btn-primary {
+  background: #ffffff;
+  color: #6d1026;
+}
+.cta-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-top: 1.5rem;
+}
+.btn-whatsapp {
+  background: #25d366;
+  color: #fff;
+  padding: 0.85rem 1.8rem;
+  border-radius: 6px;
+  font-weight: 600;
+  display: inline-block;
+}
+.btn-whatsapp:hover {
+  background: #1ebe5d;
+}
+
+/* Pied de page bordeaux profond */
+.home-footer {
+  background: linear-gradient(180deg, #3b0612, #1f0309);
+  color: #f5d6dc;
+  padding: 3rem 8%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+.footer-logo {
+  height: 48px;
+  filter: invert(1);
+}
+.footer-links {
+  display: flex;
+  gap: 1.5rem;
+}
+.footer-links a:hover {
+  color: #ffffff;
+}
+.look-card {
+  background: var(--bg-white);
+  border: 1px solid var(--border-light);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.look-card img {
+  width: 100%;
+  height: 240px;
+  object-fit: cover;
+  display: block;
+}
+.look-card span {
+  display: block;
+  padding: 0.8rem;
+  font-weight: 600;
+  color: var(--accent-bordeaux);
+  font-size: 0.95rem;
+}

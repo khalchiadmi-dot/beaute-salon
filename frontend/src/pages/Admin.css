@@ -1,0 +1,173 @@
+.admin-page {
+  min-height: 100vh;
+  width: 100%;
+  padding: 3rem 6%;
+  /* Voile léger (0.35) pour bien voir la Tour Hassan en arrière-plan */
+  background:
+    linear-gradient(
+      90deg,
+      rgba(253, 246, 247, 0.35) 0%,
+      rgba(245, 221, 226, 0.35) 50%,
+      rgba(250, 238, 240, 0.35) 100%
+    ),
+    url("/tour-hassan.webp") center / cover no-repeat fixed;
+  color: #2e0711;
+}
+
+.admin-header {
+  text-align: center;
+  margin-bottom: 2.5rem;
+}
+.admin-header a {
+  color: #5c0d20;
+  font-weight: 600;
+  display: inline-block;
+  margin-bottom: 0.6rem;
+}
+.admin-header h1 {
+  font-size: 2.2rem;
+  color: #420715;
+}
+
+.admin-login {
+  max-width: 400px;
+  margin: 0 auto;
+  background: rgba(255, 255, 255, 0.95);
+  padding: 2.5rem;
+  border-radius: 10px;
+  border: 1px solid #d9aeb8;
+  border-top: 4px solid #5c0d20;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  text-align: center;
+}
+
+.admin-login input {
+  padding: 0.85rem;
+  border: 1px solid #d9aeb8;
+  border-radius: 6px;
+}
+.admin-error {
+  color: #b91c1c;
+  font-weight: 600;
+}
+
+.admin-sections {
+  max-width: 1150px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+.admin-dashboard {
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(4px);
+  padding: 2rem;
+  border-radius: 10px;
+  border: 1px solid #d9aeb8;
+}
+
+.admin-bg-bar {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  flex-wrap: wrap;
+  padding: 1.2rem 2rem;
+}
+.opacity-control {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-weight: 500;
+}
+
+.admin-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.rdv-table-wrap {
+  overflow-x: auto;
+}
+.rdv-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+.rdv-table th {
+  background: linear-gradient(90deg, #3b0612, #6d1026);
+  color: #ffffff;
+  padding: 0.9rem 1rem;
+}
+.rdv-table td {
+  padding: 0.9rem 1rem;
+  border-bottom: 1px solid #eddce0;
+}
+
+.badge-srv {
+  background: #fdf0f3;
+  color: #6d1026;
+  padding: 0.3rem 0.7rem;
+  border-radius: 15px;
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+.btn-delete {
+  background: #dc2626;
+  color: #ffffff;
+  border: none;
+  padding: 0.45rem 0.9rem;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: 600;
+}
+.btn-delete:hover {
+  background: #991b1b;
+}
+.empty-msg {
+  text-align: center;
+  padding: 2rem;
+  color: #6b4c53;
+}
+
+.photo-upload-form {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin: 1.5rem 0;
+  align-items: center;
+}
+.photo-upload-form input[type="text"] {
+  flex: 1;
+  min-width: 220px;
+  padding: 0.8rem;
+  border: 1px solid #d9aeb8;
+  border-radius: 6px;
+}
+.admin-photos-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1.2rem;
+  margin-top: 1.5rem;
+}
+.admin-photo-card {
+  border: 1px solid #eddce0;
+  border-radius: 8px;
+  padding: 0.8rem;
+  text-align: center;
+  background: #fdf9fa;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+.admin-photo-card img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 6px;
+}

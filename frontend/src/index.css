@@ -1,0 +1,50 @@
+:root {
+  --bg-cream: #fdf8f8;
+  --bg-white: #ffffff;
+  --text-dark: #2a0a12;
+  --text-muted: #6b4c53;
+  --accent-bordeaux: #6d1026;
+  --bordeaux-gradient: linear-gradient(
+    135deg,
+    #3b0612 0%,
+    #6d1026 55%,
+    #961c39 100%
+  );
+  --accent-gold: #d4af37;
+  --border-light: #eddce0;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+body {
+  font-family: "Segoe UI", sans-serif;
+  background: var(--bg-cream);
+  color: var(--text-dark);
+  line-height: 1.6;
+}
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.btn-primary {
+  background: var(--bordeaux-gradient);
+  color: #ffffff;
+  padding: 0.85rem 1.8rem;
+  border-radius: 6px;
+  display: inline-block;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  box-shadow: 0 4px 12px rgba(109, 16, 38, 0.25);
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s;
+}
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(109, 16, 38, 0.35);
+}

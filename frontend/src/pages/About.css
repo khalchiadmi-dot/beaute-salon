@@ -1,0 +1,133 @@
+.about-page {
+  min-height: 100vh;
+  width: 100%;
+  padding: 4rem 7%;
+  /* Dégradé linéaire horizontal lumineux (crème rosé -> bordeaux poudré) */
+  background: linear-gradient(90deg, #fdf6f7 0%, #f5dde2 50%, #faeef0 100%);
+  color: #3a0b17;
+}
+
+.about-header {
+  text-align: center;
+  margin-bottom: 3.5rem;
+}
+
+.about-header a {
+  display: inline-block;
+  color: #7a142c;
+  font-weight: 600;
+  margin-bottom: 1rem;
+  transition: transform 0.2s;
+}
+
+.about-header a:hover {
+  transform: translateX(-4px);
+}
+
+.about-header h1 {
+  font-size: 2.6rem;
+  margin: 0.5rem 0;
+  color: #5c0d20;
+}
+
+/* Sous-titres en Gambetta italique */
+.about-header p,
+.about-story h2,
+.about-team-full h2,
+.team-card span {
+  font-family: "Gambetta", Georgia, serif;
+  font-style: italic;
+}
+
+.about-header p {
+  font-size: 1.35rem;
+  color: #7a293d;
+}
+
+.about-story {
+  background: linear-gradient(90deg, #ffffff 0%, #fff7f8 100%);
+  padding: 2.5rem;
+  border-radius: 10px;
+  border: 1px solid #e6c2ca;
+  margin-bottom: 3rem;
+  box-shadow: 0 4px 16px rgba(109, 16, 38, 0.06);
+}
+
+.about-story h2,
+.about-team-full h2 {
+  font-size: 1.9rem;
+  color: #7a142c;
+  margin-bottom: 1rem;
+}
+
+.about-story p {
+  color: #4f232e;
+  font-size: 1.05rem;
+}
+
+.about-metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 3.5rem;
+  text-align: center;
+}
+
+.metric-box {
+  /* Dégradé linéaire horizontal bordeaux chaleureux */
+  background: linear-gradient(90deg, #5c0d20 0%, #8c1935 100%);
+  color: #ffffff;
+  padding: 2.2rem 1.5rem;
+  border-radius: 10px;
+  box-shadow: 0 6px 18px rgba(109, 16, 38, 0.18);
+}
+
+.metric-box h3 {
+  color: #f3d27a;
+  font-size: 2.2rem;
+  margin-bottom: 0.3rem;
+}
+
+.metric-box p {
+  color: #fbe8ec;
+}
+
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+}
+
+.team-card {
+  background: linear-gradient(90deg, #ffffff 0%, #fdf5f7 100%);
+  padding: 2rem;
+  border-radius: 10px;
+  border: 1px solid #e6c2ca;
+  box-shadow: 0 4px 14px rgba(109, 16, 38, 0.06);
+  transition:
+    transform 0.25s,
+    border-color 0.25s;
+}
+
+.team-card:hover {
+  transform: translateY(-4px);
+  border-color: #7a142c;
+}
+
+.team-card h3 {
+  color: #5c0d20;
+  font-size: 1.4rem;
+}
+
+.team-card span {
+  display: block;
+  color: #9e213f;
+  font-size: 1.15rem;
+  font-weight: 500;
+  margin: 0.3rem 0 1rem;
+}
+
+.team-card p {
+  color: #4f232e;
+}
