@@ -3,6 +3,9 @@ import { Link } from 'react-router-dom';
 import './Contact.css';
 
 const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:8000';
+const MAP_SRC =
+  'https://www.openstreetmap' +
+  '.org/export/embed.html?bbox=-6.8350%2C34.0145%2C-6.8210%2C34.0235&layer=mapnik&marker=34.0190%2C-6.8280';
 
 export default function Contact() {
   const [form, setForm] = useState({
@@ -56,7 +59,7 @@ export default function Contact() {
           <div className="map-box">
             <iframe
               title="Plan d'accès Beaute Salon - 31 Rue Mourabitine, Hassan, Rabat"
-              src="https://openstreetmap.org"
+              src={MAP_SRC}
               width="100%"
               height="240"
               style={{ border: 0, borderRadius: '8px', display: 'block' }}
