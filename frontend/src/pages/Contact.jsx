@@ -2,7 +2,8 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import './Contact.css';
 
-const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:8000';
+const API_URL = 'https://beaute-salon.onrender.com';
+
 const MAP_SRC =
   'https://www.openstreetmap' +
   '.org/export/embed.html?bbox=-6.8350%2C34.0145%2C-6.8210%2C34.0235&layer=mapnik&marker=34.0190%2C-6.8280';
