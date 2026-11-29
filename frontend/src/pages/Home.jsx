@@ -19,7 +19,7 @@ export default function Home() {
       {/* 1. Navigation */}
       <header className="home-nav">
         <Link to="/" className="brand">
-          <img src="/COIF.png" alt="Logo Beaute Salon" className="nav-logo" />
+          <img src="/logo-salon.png" alt="Logo Beaute Salon" className="nav-logo" />
         </Link>
         <nav>
           <Link to="/">Accueil</Link>
