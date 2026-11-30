@@ -62,3 +62,21 @@ a {
   transform: translateY(-2px);
   box-shadow: 0 6px 16px rgba(109, 16, 38, 0.35);
 }
+/* Empêche tout débordement à droite sur toutes les pages */
+html,
+body,
+#root {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+img,
+video,
+table,
+form,
+input,
+textarea,
+select {
+  max-width: 100%;
+}
