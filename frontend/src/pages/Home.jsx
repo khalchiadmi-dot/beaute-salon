@@ -149,7 +149,7 @@ export default function Home() {
 
       {/* 12. Footer */}
       <footer className="home-footer">
-        <img src="/COIF.png" alt="Logo Beaute Salon" className="footer-logo" />
+        <img src="/logo-salon.png" alt="Logo Beaute Salon" className="footer-logo" />
         <div>
           <p><strong>Beaute Salon</strong> — 31 Rue Mourabitine, Quartier Hassan, 10020 Rabat</p>
           <p>© 2026 Beaute Salon — Tous droits réservés</p>
