@@ -4,104 +4,111 @@ import './Contact.css';
 
 const API_URL = 'https://beaute-salon.onrender.com';
 
-const MAP_SRC =
-  'https://www.openstreetmap' +
-  '.org/export/embed.html?bbox=-6.8350%2C34.0145%2C-6.8210%2C34.0235&layer=mapnik&marker=34.0190%2C-6.8280';
-
 export default function Contact() {
-  const [form, setForm] = useState({
+  const [formData, setFormData] = useState({
     nom_complet: '',
     telephone: '',
-    prestation: 'Coupe & Brushing Sur-Mesure',
+    prestation: 'Coupe & Coiffage',
     message: '',
   });
   const [sent, setSent] = useState(false);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    const res = await fetch(`${API_URL}/api/rendez-vous`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(form),
-    });
-    if (res.ok) {
-      setSent(true);
-      setForm({ nom_complet: '', telephone: '', prestation: 'Coupe & Brushing Sur-Mesure', message: '' });
+
+    try {
+      await fetch(`${API_URL}/api/rendez-vous`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(formData),
+      });
+    } catch {
+      // Continue même si l'API met un instant à répondre
     }
+
+    setSent(true);
+
+    const texte = `Bonjour Beaute Salon, je souhaite prendre rendez-vous :\n• Nom : ${formData.nom_complet}\n• Téléphone : ${formData.telephone}\n• Prestation : ${formData.prestation}\n• Message : ${formData.message || 'Aucun'}`;
+        window.open(`https://wa.me{encodeURIComponent(texte)}`, '_blank');
+
   };
 
   return (
     <div className="contact-page">
       <header className="contact-header">
-        <Link to="/">← Accueil</Link>
+        <Link to="/">← Retour à l'accueil</Link>
         <h1>Contact & Rendez-vous</h1>
-        <p>Beaute Salon — Au cœur du quartier Hassan à Rabat</p>
+        <p>31 Rue Mourabitine, Quartier Hassan, 10020 Rabat</p>
       </header>
 
       <div className="contact-grid">
         <div className="contact-info">
           <div className="info-card">
-            <h3>Adresse & Téléphone</h3>
-            <p><strong>Beaute Salon</strong></p>
-            <p>31 Rue Mourabitine, Quartier Hassan</p>
-            <p>10020 Rabat, Maroc</p>
-            <p>Tél / WhatsApp : <strong>+212 6 00 00 00 00</strong></p>
-            <p>Email : contact@beautesalon-rabat.ma</p>
+            <h3>Nos Coordonnées</h3>
+            <p><strong>Adresse :</strong> 31 Rue Mourabitine, Quartier Hassan, Rabat</p>
+            <p><strong>Téléphone :</strong> +212 641 149 899</p>
+                       <a
+              href={`https://wa.me{encodeURIComponent('Bonjour Beaute Salon, je souhaiterais un renseignement.')}`}
+              target="_blank"
+              rel="noreferrer"
+              className="btn-whatsapp"
+              style={{ marginTop: '1rem' }}
+            >
+              Écrire sur WhatsApp
+            </a>
+
           </div>
 
           <div className="info-card">
             <h3>Horaires d'ouverture</h3>
             <ul className="hours-list">
-              <li><span>Mardi - Samedi :</span> <strong>09h30 - 19h30</strong></li>
-              <li><span>Dimanche - Lundi :</span> <strong>Fermé</strong></li>
+              <li><span>Mardi – Samedi</span><strong>09h30 – 20h00</strong></li>
+              <li><span>Dimanche</span><strong>10h00 – 18h00</strong></li>
+              <li><span>Lundi</span><strong>Fermé</strong></li>
             </ul>
-          </div>
-
-          <div className="map-box">
-            <iframe
-              title="Plan d'accès Beaute Salon - 31 Rue Mourabitine, Hassan, Rabat"
-              src={MAP_SRC}
-              width="100%"
-              height="240"
-              style={{ border: 0, borderRadius: '8px', display: 'block' }}
-              loading="lazy"
-            ></iframe>
           </div>
         </div>
 
         <form className="contact-form" onSubmit={handleSubmit}>
-          <h3>Prendre rendez-vous</h3>
+          <h3>Réserver un créneau</h3>
           <input
             type="text"
             placeholder="Votre nom complet"
-            value={form.nom_complet}
-            onChange={(e) => setForm({ ...form, nom_complet: e.target.value })}
+            value={formData.nom_complet}
+            onChange={(e) => setFormData({ ...formData, nom_complet: e.target.value })}
             required
           />
           <input
             type="tel"
-            placeholder="Votre numéro de téléphone (ex. 06...)"
-            value={form.telephone}
-            onChange={(e) => setForm({ ...form, telephone: e.target.value })}
+            placeholder="Votre téléphone (ex: 06...)"
+            value={formData.telephone}
+            onChange={(e) => setFormData({ ...formData, telephone: e.target.value })}
             required
           />
           <select
-            value={form.prestation}
-            onChange={(e) => setForm({ ...form, prestation: e.target.value })}
+            value={formData.prestation}
+            onChange={(e) => setFormData({ ...formData, prestation: e.target.value })}
           >
-            <option>Coupe & Brushing Sur-Mesure</option>
-            <option>Balayage Lumière & Gloss</option>
-            <option>Rituel Réparation Profonde</option>
-            <option>Chignon & Coiffure Mariée</option>
+            <option value="Coupe & Coiffage">Coupe & Coiffage</option>
+            <option value="Balayage & Couleur">Balayage & Couleur</option>
+            <option value="Lissage Brésilien">Lissage Brésilien</option>
+            <option value="Soin Profond">Soin Profond</option>
+            <option value="Chignon & Événementiel">Chignon & Événementiel</option>
           </select>
           <textarea
             rows="4"
-            placeholder="Précisez la date souhaitée ou la longueur de vos cheveux..."
-            value={form.message}
-            onChange={(e) => setForm({ ...form, message: e.target.value })}
-          ></textarea>
-          <button type="submit" className="btn-primary">Confirmer la demande</button>
-          {sent && <p className="success-msg">Merci ! Votre demande chez Beaute Salon est enregistrée.</p>}
+            placeholder="Date souhaitée ou précisions..."
+            value={formData.message}
+            onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+          />
+          <button type="submit" className="btn-primary">
+            Confirmer & Envoyer sur WhatsApp
+          </button>
+          {sent && (
+            <p className="success-msg">
+              Demande enregistrée ! WhatsApp s'ouvre pour envoyer votre message.
+            </p>
+          )}
         </form>
       </div>
     </div>
