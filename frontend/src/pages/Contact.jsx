@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import './Contact.css';
 
-const API_URL = 'https://onrender.com';
+const API_URL = 'https://beaute-salon.onrender.com';
 
 export default function Contact() {
   const [formData, setFormData] = useState({
