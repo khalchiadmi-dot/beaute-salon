@@ -70,7 +70,6 @@ export default function Admin() {
       const ext = fichierPhoto.name.split('.').pop() || 'jpg';
       const uniqueName = `${Date.now()}.${ext}`;
 
-      // 1. Envoi de l'image dans Supabase Storage
       const uploadRes = await fetch(`${SUPABASE_URL}/storage/v1/object/photos/${uniqueName}`, {
         method: 'POST',
         headers: {
@@ -90,7 +89,6 @@ export default function Admin() {
 
       const publicUrl = `${SUPABASE_URL}/storage/v1/object/public/photos/${uniqueName}`;
 
-      // 2. Insertion directe dans la table "photos" de Supabase
       const insertRes = await fetch(`${SUPABASE_URL}/rest/v1/photos`, {
         method: 'POST',
         headers: {
@@ -154,7 +152,6 @@ export default function Admin() {
         </form>
       ) : (
         <div className="admin-sections">
-          {/* Bloc 1 : Rendez-vous */}
           <div className="admin-dashboard">
             <div className="admin-bar">
               <h2>Demandes de rendez-vous ({rdvs.length})</h2>
@@ -197,7 +194,6 @@ export default function Admin() {
             )}
           </div>
 
-          {/* Bloc 2 : Galerie Photos */}
           <div className="admin-dashboard">
             <h2>Gérer la Galerie « Nos Réalisations » ({photos.length})</h2>
             <form className="photo-upload-form" onSubmit={handleUploadPhoto}>

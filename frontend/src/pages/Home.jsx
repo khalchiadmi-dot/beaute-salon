@@ -2,14 +2,14 @@ import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import './Home.css';
 
-const API_URL = 'https://beaute-salon.onrender.com';
+const API_URL = 'https://onrender.com';
+const SUPABASE_URL = 'https://supabase.co';
+const SUPABASE_KEY = 'sb_publishable_wotRW68sVe9sKmLjPXTiHA_Kc8tZokB';
 
 export default function Home() {
   const [photos, setPhotos] = useState([]);
 
   useEffect(() => {
-    const SUPABASE_URL = 'https://supabase.co';
-    const SUPABASE_KEY = 'sb_publishable_wotRW68sVe9sKmLjPXTiHA_Kc8tZokB';
     fetch(`${SUPABASE_URL}/rest/v1/photos?select=*&order=id.desc`, {
       headers: {
         apikey: SUPABASE_KEY,
@@ -22,7 +22,6 @@ export default function Home() {
       })
       .catch(() => {});
   }, []);
-
 
   return (
     <div className="home-page">
