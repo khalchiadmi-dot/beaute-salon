@@ -28,14 +28,12 @@ export default function Contact() {
 
     setSent(true);
 
-    const texte =
-      'Bonjour Beaute Salon, je souhaite prendre rendez-vous :\n' +
-      '• Nom : ' + formData.nom_complet + '\n' +
-      '• Téléphone : ' + formData.telephone + '\n' +
-      '• Prestation : ' + formData.prestation + '\n' +
-      '• Message : ' + (formData.message || 'Aucun');
+        const texte =
+      'Bonjour Beaute Salon, je souhaite prendre rendez-vous : ' +
+      formData.nom_complet + ' - ' + formData.telephone + ' - ' + formData.prestation;
 
     window.open('https://wa.me' + encodeURIComponent(texte), '_blank');
+
   };
 
   return (
@@ -52,8 +50,8 @@ export default function Contact() {
             <h3>Nos Coordonnées</h3>
             <p><strong>Adresse :</strong> 31 Rue Mourabitine, Quartier Hassan, Rabat</p>
             <p><strong>Téléphone :</strong> +212 6 41 14 98 99</p>
-            <a
-              href={'https://wa.me' + encodeURIComponent('Bonjour Beaute Salon, je souhaiterais un renseignement.')}
+                        <a
+              href="https://wa.me"
               target="_blank"
               rel="noreferrer"
               className="btn-whatsapp"
@@ -61,6 +59,7 @@ export default function Contact() {
             >
               Écrire sur WhatsApp
             </a>
+
           </div>
 
           <div className="info-card">
