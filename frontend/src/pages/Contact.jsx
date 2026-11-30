@@ -32,7 +32,7 @@ export default function Contact() {
       'Bonjour Beaute Salon, je souhaite prendre rendez-vous : ' +
       formData.nom_complet + ' - ' + formData.telephone + ' - ' + formData.prestation;
 
-    window.open('https://wa.me' + encodeURIComponent(texte), '_blank');
+    window.open('https://wa.me/212641149899?text=' + encodeURIComponent(texte), '_blank');
   };
 
   return (
@@ -50,7 +50,7 @@ export default function Contact() {
             <p><strong>Adresse :</strong> 31 Rue Mourabitine, Quartier Hassan, Rabat</p>
             <p><strong>Téléphone :</strong> +212 6 41 14 98 99</p>
             <a
-              href="https://wa.meBonjour%20Beaute%20Salon"
+              href="https://wa.me/212641149899"
               target="_blank"
               rel="noreferrer"
               className="btn-whatsapp"
