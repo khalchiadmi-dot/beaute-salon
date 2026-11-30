@@ -87,3 +87,17 @@ select {
   inset: auto !important;
   margin-top: 0.5rem !important;
 }
+
+/* Marges intérieures garanties à gauche et à droite sur toutes les pages */
+.home-page section,
+.services-page,
+.about-page,
+.contact-page,
+.detail-page {
+  padding-left: clamp(1.5rem, 6vw, 5rem) !important;
+  padding-right: clamp(1.5rem, 6vw, 5rem) !important;
+}
+
+.home-nav {
+  padding: 0.8rem clamp(1.5rem, 4vw, 3rem) !important;
+}
