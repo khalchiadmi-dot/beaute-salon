@@ -2,8 +2,9 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import './Admin.css';
 
-const API_URL = 'https://onrender.com';
-const SUPABASE_URL = 'https://supabase.co';
+const API_URL = 'https://beaute-salon.onrender.com';
+const SUPABASE_URL = 'https://jnrsmybwwxfefkswxrvk.supabase.co';
+
 const SUPABASE_KEY = 'sb_publishable_wotRW68sVe9sKmLjPXTiHA_Kc8tZokB';
 
 export default function Admin() {
