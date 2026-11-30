@@ -71,3 +71,17 @@
     text-align: center;
   }
 }
+.look-card {
+  width: 100%;
+  background: var(--bg-white);
+  border: 1px solid var(--border-light);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.look-card img {
+  width: 100%;
+  height: 240px;
+  object-fit: cover;
+  display: block;
+}
