@@ -4,7 +4,6 @@ import './Home.css';
 
 const API_URL = 'https://beaute-salon.onrender.com';
 
-
 export default function Home() {
   const [photos, setPhotos] = useState([]);
 
@@ -81,7 +80,10 @@ export default function Home() {
           <div className="grid-4">
             {photos.map((p) => (
               <div key={p.id} className="look-card">
-                <img src={`${API_URL}/uploads/${p.filename}`} alt={p.titre} />
+                <img
+                  src={p.filename.startsWith('http') ? p.filename : `${API_URL}/uploads/${p.filename}`}
+                  alt={p.titre}
+                />
                 <span>{p.titre}</span>
               </div>
             ))}
