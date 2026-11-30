@@ -14,34 +14,42 @@
   --border-light: #eddce0;
 }
 
-* {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
 }
+
+html,
+body,
+#root {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
 body {
   font-family: "Segoe UI", sans-serif;
   background: var(--bg-cream);
   color: var(--text-dark);
   line-height: 1.6;
 }
-html,
-body,
-#root {
-  width: 100%;
-  max-width: 100vw;
-  overflow-x: hidden;
-}
-
-img,
-video,
-table {
-  max-width: 100%;
-}
 
 a {
   text-decoration: none;
   color: inherit;
+}
+
+img,
+video,
+table,
+form,
+input,
+textarea,
+select {
+  max-width: 100%;
 }
 
 .btn-primary {
@@ -58,25 +66,24 @@ a {
     transform 0.2s,
     box-shadow 0.2s;
 }
+
 .btn-primary:hover {
   transform: translateY(-2px);
   box-shadow: 0 6px 16px rgba(109, 16, 38, 0.35);
 }
-/* Empêche tout débordement à droite sur toutes les pages */
-html,
-body,
-#root {
-  width: 100%;
-  max-width: 100%;
-  overflow-x: hidden;
+
+/* Maintient le bouton "Découvrir nos prestations" bien centré sous le texte */
+.home-hero {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 1.5rem !important;
+  position: relative !important;
 }
 
-img,
-video,
-table,
-form,
-input,
-textarea,
-select {
-  max-width: 100%;
+.home-hero .btn-primary {
+  position: static !important;
+  inset: auto !important;
+  margin-top: 0.5rem !important;
 }
