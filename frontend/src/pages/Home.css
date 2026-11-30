@@ -90,7 +90,7 @@
   color: #ffffff;
 }
 
-/* Bannière Hero en dégradé linéaire bordeaux (sans chevauchement de bouton) */
+/* Bannière Hero en dégradé linéaire bordeaux */
 .home-hero {
   background: var(--bordeaux-gradient);
   color: #ffffff;
@@ -262,13 +262,16 @@
   gap: 1.2rem;
 }
 
+/* Logo du pied de page bien visible sur fond blanc arrondi */
 .footer-logo {
-  height: 55px;
+  height: 60px;
   width: auto;
+  display: block;
   background: #ffffff;
-  padding: 6px 12px;
+  padding: 6px 14px;
   border-radius: 8px;
   object-fit: contain;
+  filter: none;
 }
 
 .footer-links {
