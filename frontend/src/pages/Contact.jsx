@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import './Contact.css';
 
-const API_URL = 'https://beaute-salon.onrender.com';
+const API_URL = 'https://onrender.com';
 
 export default function Contact() {
   const [formData, setFormData] = useState({
@@ -17,7 +17,7 @@ export default function Contact() {
     e.preventDefault();
 
     try {
-      await fetch(`${API_URL}/api/rendez-vous`, {
+      await fetch(API_URL + '/api/rendez-vous', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(formData),
@@ -28,9 +28,14 @@ export default function Contact() {
 
     setSent(true);
 
-    const texte = `Bonjour Beaute Salon, je souhaite prendre rendez-vous :\n• Nom : ${formData.nom_complet}\n• Téléphone : ${formData.telephone}\n• Prestation : ${formData.prestation}\n• Message : ${formData.message || 'Aucun'}`;
-        window.open(`https://wa.me{encodeURIComponent(texte)}`, '_blank');
+    const texte =
+      'Bonjour Beaute Salon, je souhaite prendre rendez-vous :\n' +
+      '• Nom : ' + formData.nom_complet + '\n' +
+      '• Téléphone : ' + formData.telephone + '\n' +
+      '• Prestation : ' + formData.prestation + '\n' +
+      '• Message : ' + (formData.message || 'Aucun');
 
+    window.open('https://wa.me' + encodeURIComponent(texte), '_blank');
   };
 
   return (
@@ -46,9 +51,9 @@ export default function Contact() {
           <div className="info-card">
             <h3>Nos Coordonnées</h3>
             <p><strong>Adresse :</strong> 31 Rue Mourabitine, Quartier Hassan, Rabat</p>
-            <p><strong>Téléphone :</strong> +212 641 149 899</p>
-                       <a
-              href={`https://wa.me{encodeURIComponent('Bonjour Beaute Salon, je souhaiterais un renseignement.')}`}
+            <p><strong>Téléphone :</strong> +212 6 41 14 98 99</p>
+            <a
+              href={'https://wa.me' + encodeURIComponent('Bonjour Beaute Salon, je souhaiterais un renseignement.')}
               target="_blank"
               rel="noreferrer"
               className="btn-whatsapp"
@@ -56,7 +61,6 @@ export default function Contact() {
             >
               Écrire sur WhatsApp
             </a>
-
           </div>
 
           <div className="info-card">
