@@ -1,7 +1,9 @@
 .contact-page {
   min-height: 100vh;
   width: 100%;
-  padding: 3.5rem 7%;
+  max-width: 100%;
+  overflow-x: hidden;
+  padding: 3.5rem 6%;
   background: linear-gradient(90deg, #fdf6f7 0%, #f5dde2 50%, #faeef0 100%);
   color: #2e0711;
 }
@@ -10,17 +12,20 @@
   text-align: center;
   margin-bottom: 3rem;
 }
+
 .contact-header a {
   display: inline-block;
   color: #5c0d20;
   font-weight: 600;
   margin-bottom: 0.8rem;
 }
+
 .contact-header h1 {
   font-size: 2.4rem;
   color: #420715;
   margin-bottom: 0.4rem;
 }
+
 .contact-header p {
   font-family: "Gambetta", Georgia, serif;
   font-style: italic;
@@ -30,25 +35,29 @@
 
 .contact-grid {
   max-width: 1100px;
+  width: 100%;
   margin: 0 auto;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-  gap: 2rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 1.5rem;
 }
+
 .contact-info {
   display: flex;
   flex-direction: column;
   gap: 1.5rem;
+  width: 100%;
 }
 
 .info-card,
 .contact-form {
   background: #ffffff;
-  padding: 2rem;
+  padding: 1.8rem;
   border-radius: 8px;
   border: 1px solid #d9aeb8;
   border-top: 4px solid #5c0d20;
   box-shadow: 0 4px 14px rgba(74, 8, 24, 0.08);
+  width: 100%;
 }
 
 .info-card h3,
@@ -57,6 +66,7 @@
   margin-bottom: 1rem;
   font-size: 1.3rem;
 }
+
 .info-card p {
   margin-bottom: 0.4rem;
   color: #4a1c28;
@@ -66,18 +76,27 @@
   list-style: none;
   margin-top: 0.5rem;
 }
+
 .hours-list li {
   display: flex;
   justify-content: space-between;
+  gap: 0.5rem;
   padding: 0.45rem 0;
   border-bottom: 1px dashed #eddce0;
 }
 
 .map-box {
+  width: 100%;
   border-radius: 8px;
   overflow: hidden;
   border: 1px solid #d9aeb8;
   box-shadow: 0 4px 12px rgba(74, 8, 24, 0.08);
+}
+
+.map-box iframe {
+  width: 100%;
+  max-width: 100%;
+  display: block;
 }
 
 .contact-form {
@@ -85,15 +104,19 @@
   flex-direction: column;
   gap: 1rem;
 }
+
 .contact-form input,
 .contact-form select,
 .contact-form textarea {
+  width: 100%;
+  max-width: 100%;
   padding: 0.85rem;
   border: 1px solid #d9aeb8;
   border-radius: 6px;
   font-family: inherit;
   background: #fdf9fa;
 }
+
 .contact-form input:focus,
 .contact-form select:focus,
 .contact-form textarea:focus {
@@ -105,4 +128,17 @@
   color: #15803d;
   font-weight: 600;
   margin-top: 0.5rem;
+}
+
+@media (max-width: 600px) {
+  .contact-page {
+    padding: 2.5rem 4%;
+  }
+  .contact-header h1 {
+    font-size: 1.85rem;
+  }
+  .info-card,
+  .contact-form {
+    padding: 1.3rem;
+  }
 }
