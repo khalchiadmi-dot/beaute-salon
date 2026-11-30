@@ -8,11 +8,21 @@ export default function Home() {
   const [photos, setPhotos] = useState([]);
 
   useEffect(() => {
-    fetch(`${API_URL}/api/photos`)
+    const SUPABASE_URL = 'https://supabase.co';
+    const SUPABASE_KEY = 'sb_publishable_wotRW68sVe9sKmLjPXTiHA_Kc8tZokB';
+    fetch(`${SUPABASE_URL}/rest/v1/photos?select=*&order=id.desc`, {
+      headers: {
+        apikey: SUPABASE_KEY,
+        Authorization: `Bearer ${SUPABASE_KEY}`,
+      },
+    })
       .then((res) => res.json())
-      .then((data) => setPhotos(data))
+      .then((data) => {
+        if (Array.isArray(data)) setPhotos(data);
+      })
       .catch(() => {});
   }, []);
+
 
   return (
     <div className="home-page">

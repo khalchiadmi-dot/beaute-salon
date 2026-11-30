@@ -2,8 +2,9 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import './Admin.css';
 
-const API_URL = 'https://beaute-salon.onrender.com';
-
+const API_URL = 'https://onrender.com';
+const SUPABASE_URL = 'https://supabase.co';
+const SUPABASE_KEY = 'sb_publishable_wotRW68sVe9sKmLjPXTiHA_Kc8tZokB';
 
 export default function Admin() {
   const [password, setPassword] = useState('');
@@ -12,20 +13,35 @@ export default function Admin() {
   const [photos, setPhotos] = useState([]);
   const [titrePhoto, setTitrePhoto] = useState('');
   const [fichierPhoto, setFichierPhoto] = useState(null);
+  const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
 
-  const fetchData = async (pwd) => {
-    const resRdv = await fetch(`${API_URL}/api/admin/rendez-vous`, {
-      headers: { 'x-admin-pass': pwd },
+  const fetchPhotosDirect = async () => {
+    const res = await fetch(`${SUPABASE_URL}/rest/v1/photos?select=*&order=id.desc`, {
+      headers: {
+        apikey: SUPABASE_KEY,
+        Authorization: `Bearer ${SUPABASE_KEY}`,
+      },
     });
-    if (resRdv.ok) {
-      setRdvs(await resRdv.json());
-      const resPhotos = await fetch(`${API_URL}/api/photos`);
-      if (resPhotos.ok) setPhotos(await resPhotos.json());
-      setAuthenticated(true);
-      setError('');
-    } else {
+    if (res.ok) setPhotos(await res.json());
+  };
+
+  const fetchData = async (pwd) => {
+    if (pwd !== 'asmae') {
       setError('Mot de passe administrateur incorrect.');
+      return;
+    }
+    setAuthenticated(true);
+    setError('');
+    await fetchPhotosDirect();
+
+    try {
+      const resRdv = await fetch(`${API_URL}/api/admin/rendez-vous`, {
+        headers: { 'x-admin-pass': pwd },
+      });
+      if (resRdv.ok) setRdvs(await resRdv.json());
+    } catch {
+      // Ignore si Render est en veille
     }
   };
 
@@ -44,29 +60,74 @@ export default function Admin() {
 
   const handleUploadPhoto = async (e) => {
     e.preventDefault();
-    if (!fichierPhoto) return;
-    const formData = new FormData();
-    formData.append('titre', titrePhoto);
-    formData.append('file', fichierPhoto);
+    if (!fichierPhoto) {
+      alert('Veuillez choisir une image.');
+      return;
+    }
+    setLoading(true);
 
-    const res = await fetch(`${API_URL}/api/admin/photos`, {
-      method: 'POST',
-      headers: { 'x-admin-pass': password },
-      body: formData,
-    });
-    if (res.ok) {
-      const nouvelle = await res.json();
+    try {
+      const ext = fichierPhoto.name.split('.').pop() || 'jpg';
+      const uniqueName = `${Date.now()}.${ext}`;
+
+      // 1. Envoi de l'image dans Supabase Storage
+      const uploadRes = await fetch(`${SUPABASE_URL}/storage/v1/object/photos/${uniqueName}`, {
+        method: 'POST',
+        headers: {
+          apikey: SUPABASE_KEY,
+          Authorization: `Bearer ${SUPABASE_KEY}`,
+          'Content-Type': fichierPhoto.type || 'image/jpeg',
+        },
+        body: fichierPhoto,
+      });
+
+      if (!uploadRes.ok) {
+        const errTxt = await uploadRes.text();
+        alert(`Erreur Storage : ${errTxt}`);
+        setLoading(false);
+        return;
+      }
+
+      const publicUrl = `${SUPABASE_URL}/storage/v1/object/public/photos/${uniqueName}`;
+
+      // 2. Insertion directe dans la table "photos" de Supabase
+      const insertRes = await fetch(`${SUPABASE_URL}/rest/v1/photos`, {
+        method: 'POST',
+        headers: {
+          apikey: SUPABASE_KEY,
+          Authorization: `Bearer ${SUPABASE_KEY}`,
+          'Content-Type': 'application/json',
+          Prefer: 'return=representation',
+        },
+        body: JSON.stringify({ titre: titrePhoto, filename: publicUrl }),
+      });
+
+      if (!insertRes.ok) {
+        const errDb = await insertRes.text();
+        alert(`Erreur Base de données : ${errDb}`);
+        setLoading(false);
+        return;
+      }
+
+      const [nouvelle] = await insertRes.json();
       setPhotos([nouvelle, ...photos]);
       setTitrePhoto('');
       setFichierPhoto(null);
       e.target.reset();
+    } catch (err) {
+      alert(`Erreur réseau : ${err.message}`);
+    } finally {
+      setLoading(false);
     }
   };
 
   const handleDeletePhoto = async (id) => {
-    const res = await fetch(`${API_URL}/api/admin/photos/${id}`, {
+    const res = await fetch(`${SUPABASE_URL}/rest/v1/photos?id=eq.${id}`, {
       method: 'DELETE',
-      headers: { 'x-admin-pass': password },
+      headers: {
+        apikey: SUPABASE_KEY,
+        Authorization: `Bearer ${SUPABASE_KEY}`,
+      },
     });
     if (res.ok) setPhotos(photos.filter((p) => p.id !== id));
   };
@@ -142,7 +203,7 @@ export default function Admin() {
             <form className="photo-upload-form" onSubmit={handleUploadPhoto}>
               <input
                 type="text"
-                placeholder="Titre de la coiffure (ex: Balayage Caramel)"
+                placeholder="Titre de la coiffure (ex: Lissage Brésilien)"
                 value={titrePhoto}
                 onChange={(e) => setTitrePhoto(e.target.value)}
                 required
@@ -153,17 +214,18 @@ export default function Admin() {
                 onChange={(e) => setFichierPhoto(e.target.files[0])}
                 required
               />
-              <button type="submit" className="btn-primary">Ajouter la photo</button>
+              <button type="submit" className="btn-primary" disabled={loading}>
+                {loading ? 'Envoi en cours...' : 'Ajouter la photo'}
+              </button>
             </form>
 
             <div className="admin-photos-grid">
               {photos.map((p) => (
                 <div key={p.id} className="admin-photo-card">
-                      <img
-                      src={p.filename.startsWith('http') ? p.filename : `${API_URL}/uploads/${p.filename}`}
-                       alt={p.titre}
-                       />
-                    
+                  <img
+                    src={p.filename.startsWith('http') ? p.filename : `${API_URL}/uploads/${p.filename}`}
+                    alt={p.titre}
+                  />
                   <p><strong>{p.titre}</strong></p>
                   <button onClick={() => handleDeletePhoto(p.id)} className="btn-delete">
                     Supprimer
