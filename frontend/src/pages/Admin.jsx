@@ -159,7 +159,11 @@ export default function Admin() {
             <div className="admin-photos-grid">
               {photos.map((p) => (
                 <div key={p.id} className="admin-photo-card">
-                  <img src={`${API_URL}/uploads/${p.filename}`} alt={p.titre} />
+                      <img
+                      src={p.filename.startsWith('http') ? p.filename : `${API_URL}/uploads/${p.filename}`}
+                       alt={p.titre}
+                       />
+                    
                   <p><strong>{p.titre}</strong></p>
                   <button onClick={() => handleDeletePhoto(p.id)} className="btn-delete">
                     Supprimer

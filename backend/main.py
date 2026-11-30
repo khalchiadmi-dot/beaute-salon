@@ -5,8 +5,8 @@ from sqlalchemy.orm import Session
 from pydantic import BaseModel
 from typing import Optional
 import os
-import shutil
 import uuid
+import urllib.request
 import models
 from database import engine, get_db
 
@@ -14,7 +14,6 @@ models.Base.metadata.create_all(bind=engine)
 
 app = FastAPI(title="API Beaute Salon")
 
-# Dossier local pour stocker les photos ajoutées depuis l'Admin
 UPLOAD_DIR = "uploads"
 os.makedirs(UPLOAD_DIR, exist_ok=True)
 app.mount("/uploads", StaticFiles(directory=UPLOAD_DIR), name="uploads")
@@ -27,8 +26,9 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-
 ADMIN_SECRET = "asmae"
+SUPABASE_URL = os.getenv("SUPABASE_URL", "").rstrip("/")
+SUPABASE_KEY = os.getenv("SUPABASE_KEY", "")
 
 class RendezVousCreate(BaseModel):
     nom_complet: str
@@ -71,13 +71,13 @@ def delete_rendez_vous(rdv_id: int, x_admin_pass: str = Header(None), db: Sessio
     db.commit()
     return {"message": "Rendez-vous supprimé"}
 
-# --- GALERIE PHOTOS ---
+# --- GALERIE PHOTOS (SUPABASE STORAGE) ---
 @app.get("/api/photos")
 def list_photos(db: Session = Depends(get_db)):
     return db.query(models.Photo).order_by(models.Photo.created_at.desc()).all()
 
 @app.post("/api/admin/photos")
-def upload_photo(
+async def upload_photo(
     titre: str = Form(...),
     file: UploadFile = File(...),
     x_admin_pass: str = Header(None),
@@ -85,12 +85,26 @@ def upload_photo(
 ):
     if x_admin_pass != ADMIN_SECRET:
         raise HTTPException(status_code=401, detail="Mot de passe incorrect")
+
     ext = os.path.splitext(file.filename)[1] or ".jpg"
     unique_name = f"{uuid.uuid4().hex}{ext}"
-    file_path = os.path.join(UPLOAD_DIR, unique_name)
-    with open(file_path, "wb") as buffer:
-        shutil.copyfileobj(file.file, buffer)
-    nouvelle_photo = models.Photo(titre=titre, filename=unique_name)
+    contenu = await file.read()
+
+    # Envoi permanent vers le bucket public "photos" de Supabase Storage
+    upload_url = f"{SUPABASE_URL}/storage/v1/object/photos/{unique_name}"
+    req = urllib.request.Request(upload_url, data=contenu, method="POST")
+    req.add_header("Authorization", f"Bearer {SUPABASE_KEY}")
+    req.add_header("apikey", SUPABASE_KEY)
+    req.add_header("Content-Type", file.content_type or "image/jpeg")
+
+    try:
+        urllib.request.urlopen(req)
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Erreur Supabase Storage : {str(e)}")
+
+    # Enregistre l'URL publique complète en base de données
+    public_url = f"{SUPABASE_URL}/storage/v1/object/public/photos/{unique_name}"
+    nouvelle_photo = models.Photo(titre=titre, filename=public_url)
     db.add(nouvelle_photo)
     db.commit()
     db.refresh(nouvelle_photo)
@@ -103,9 +117,22 @@ def delete_photo(photo_id: int, x_admin_pass: str = Header(None), db: Session = 
     photo = db.query(models.Photo).filter(models.Photo.id == photo_id).first()
     if not photo:
         raise HTTPException(status_code=404, detail="Photo introuvable")
-    file_path = os.path.join(UPLOAD_DIR, photo.filename)
-    if os.path.exists(file_path):
-        os.remove(file_path)
+
+    if "/storage/v1/object/public/photos/" in photo.filename:
+        nom_fichier = photo.filename.split("/photos/")[-1]
+        del_url = f"{SUPABASE_URL}/storage/v1/object/photos/{nom_fichier}"
+        req = urllib.request.Request(del_url, method="DELETE")
+        req.add_header("Authorization", f"Bearer {SUPABASE_KEY}")
+        req.add_header("apikey", SUPABASE_KEY)
+        try:
+            urllib.request.urlopen(req)
+        except Exception:
+            pass
+    else:
+        file_path = os.path.join(UPLOAD_DIR, photo.filename)
+        if os.path.exists(file_path):
+            os.remove(file_path)
+
     db.delete(photo)
     db.commit()
     return {"message": "Photo supprimée"}
